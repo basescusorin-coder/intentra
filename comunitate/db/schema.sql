@@ -17,6 +17,7 @@ create table public.posts (
   body text not null check (char_length(body) between 10 and 5000),
   canton text not null check (length(canton) between 2 and 40),
   price_chf numeric(12,2),
+  media_review_required boolean not null default false,
   status text not null default 'pending' check (status in ('pending','published','rejected','removed')),
   created_at timestamptz not null default now(),
   check ((category = 'sale' and price_chf is not null and price_chf >= 0)

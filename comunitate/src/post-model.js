@@ -17,3 +17,7 @@ export async function uploadPhotosIfEnabled(enabled, files, upload) {
   await upload(files);
   return true;
 }
+
+export function canShowPostImages(status, moderatorPreview = false) {
+  return status === 'published' || (status === 'pending' && moderatorPreview === true);
+}
