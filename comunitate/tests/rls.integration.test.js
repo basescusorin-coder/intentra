@@ -22,6 +22,7 @@ test('migrations are repeatable and RLS isolates users, images, jobs and MFA mod
  await exec(await fs.readFile(root+'/supabase/migrations/20261113000100_security_and_features.sql','utf8'));
  await exec(await fs.readFile(root+'/supabase/migrations/20261113000200_mvp_hardening.sql','utf8'));
  await exec(await fs.readFile(root+'/supabase/migrations/20261116220000_reports_insert_integrity.sql','utf8'));
+ await exec(await fs.readFile(root+'/supabase/migrations/20261128161910_community_public_comments_public_read.sql','utf8'));
  await exec(`INSERT INTO auth.users(id,aud,role,email,email_confirmed_at,raw_app_meta_data,raw_user_meta_data) VALUES
  ('10000000-0000-4000-8000-000000000001','authenticated','authenticated','a@example.invalid',now(),'{}','{}'),
  ('10000000-0000-4000-8000-000000000002','authenticated','authenticated','b@example.invalid',now(),'{}','{}'),
@@ -38,11 +39,24 @@ test('migrations are repeatable and RLS isolates users, images, jobs and MFA mod
  await exec(`SELECT set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000002',false); SELECT set_config('request.jwt.claims','{\"sub\":\"10000000-0000-4000-8000-000000000002\",\"role\":\"authenticated\",\"aal\":\"aal1\"}',false); INSERT INTO public.posts(id,author_id,category,title,body,canton,city,status) VALUES ('20000000-0000-4000-8000-000000000002','10000000-0000-4000-8000-000000000002','question','Pending listing','Long enough pending body','ZH','Zürich','pending');`);
  await exec(`INSERT INTO storage.objects(bucket_id,name) VALUES('community-images','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb.jpg'); INSERT INTO public.post_images(post_id,object_path) VALUES('20000000-0000-4000-8000-000000000002','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb.jpg');`);
  await exec(`SELECT set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000003',false); SELECT set_config('request.jwt.claims','{\"sub\":\"10000000-0000-4000-8000-000000000003\",\"role\":\"authenticated\",\"aal\":\"aal2\"}',false); SELECT public.community_moderate_post('20000000-0000-4000-8000-000000000001','published','fixture');`);
+ await exec(`SELECT set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000001',false);
+ SELECT set_config('request.jwt.claims','{\"sub\":\"10000000-0000-4000-8000-000000000001\",\"role\":\"authenticated\",\"aal\":\"aal1\"}',false);
+ INSERT INTO public.comments(id,post_id,author_id,body,status,author_username) VALUES
+ ('30000000-0000-4000-8000-000000000001','20000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','Visible public comment','pending','user_a'),
+ ('30000000-0000-4000-8000-000000000002','20000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','Pending comment hidden from public','pending','user_a'),
+ ('30000000-0000-4000-8000-000000000003','20000000-0000-4000-8000-000000000002','10000000-0000-4000-8000-000000000001','Comment on pending post hidden from public','pending','user_a');
+ SELECT set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000003',false);
+ SELECT set_config('request.jwt.claims','{\"sub\":\"10000000-0000-4000-8000-000000000003\",\"role\":\"authenticated\",\"aal\":\"aal2\"}',false);
+ SELECT public.community_moderate_comment('30000000-0000-4000-8000-000000000001','published','fixture');`);
  const check=(condition,message)=>assert.ok(condition,message);
  await exec(`SET ROLE anon; SELECT set_config('request.jwt.claims','{"role":"anon"}',false);`);
  let res=await db.query('select id,author_username,status from public.community_feed');
  check(res.rows.length===1 && res.rows[0].author_username==='user_a','anonymous feed includes published rows only');
  check(!('author_id' in res.rows[0]),'public feed omits auth UUID');
+ let publicComments=await db.query('select * from public.community_public_comments order by id');
+ check(publicComments.rows.length===1 && publicComments.rows[0].body==='Visible public comment','anonymous comments view exposes only published comments on published posts');
+ check(Object.keys(publicComments.rows[0]).sort().join(',')==='author_username,body,created_at,id,post_id','anonymous comments view exposes only the approved public columns');
+ let directCommentsDenied=false;try{await db.query('select id from public.comments')}catch(e){directCommentsDenied=e.code==='42501'}check(directCommentsDenied,'anonymous role cannot read comments directly');
  res=await db.query("select count(*)::int as n from storage.objects where name='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jpg'");check(res.rows[0].n===1,'anonymous can access published image');
  let anonUploadDenied=false;try{await db.query("insert into storage.objects(bucket_id,name) values ('community-images','cccccccc-cccc-4ccc-8ccc-cccccccccccc.jpg')")}catch(e){anonUploadDenied=e.code==='42501'}check(anonUploadDenied,'anonymous cannot upload objects directly');
  check(!(await db.query("select column_name from information_schema.columns where table_name='community_public_profiles' and column_name in ('user_id','phone','email')")).rows.length,'public profile view omits IDs and contact fields');
@@ -64,7 +78,7 @@ test('migrations are repeatable and RLS isolates users, images, jobs and MFA mod
  res=await db.query('select community_is_admin() as ok'); check(res.rows[0].ok===true,'listed admin with AAL2 passes admin gate');
  await db.query("select community_moderate_post('20000000-0000-4000-8000-000000000002','published','test approval')");
  res=await db.query("select status from public.posts where id='20000000-0000-4000-8000-000000000002'"); check(res.rows[0].status==='published','MFA admin moderation publishes and audits post');
- res=await db.query('select count(*)::int as n from public.community_moderation_audit'); check(res.rows[0].n===2,'both moderation actions are audited');
+ res=await db.query('select count(*)::int as n from public.community_moderation_audit'); check(res.rows[0].n===3,'all moderation actions, including comment publication, are audited');
  await exec(`RESET ROLE; SET ROLE authenticated; SELECT set_config('request.jwt.claim.sub','10000000-0000-4000-8000-000000000001',false); SELECT set_config('request.jwt.claims','{"sub":"10000000-0000-4000-8000-000000000001","role":"authenticated","aal":"aal1"}',false);`);
  let spoofDenied=false; try { await db.query(`insert into public.reports(post_id,reporter_id,reason,resolved_at,resolved_by) values ('20000000-0000-4000-8000-000000000002','10000000-0000-4000-8000-000000000001','Valid test report',now(),'10000000-0000-4000-8000-000000000001')`) } catch(e) { spoofDenied=e.code==='42501' }; check(spoofDenied,'reporter cannot spoof resolution metadata');
  await db.query(`insert into public.reports(post_id,reporter_id,reason) values ('20000000-0000-4000-8000-000000000002','10000000-0000-4000-8000-000000000001','Valid test report')`);
