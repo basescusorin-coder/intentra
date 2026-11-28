@@ -4,7 +4,15 @@ import { resolve } from 'node:path';
 import test from 'node:test';
 const root = resolve('..');
 const community = readFileSync(resolve(root, 'comunitate/index.html'), 'utf8');
-for (const [file, title] of [['comunitate/public/privacy.html','privacy'], ['comunitate/public/rules.html','rules'], ['comunitate/public/terms.html','terms'], ['contact/index.html','contact']]) {
+const impressum = readFileSync(resolve(root, 'comunitate/public/impressum.html'), 'utf8');
+const legalPages = [
+  ['comunitate/public/privacy.html','privacy'],
+  ['comunitate/public/rules.html','rules'],
+  ['comunitate/public/terms.html','terms'],
+  ['contact/index.html','contact'],
+  ['comunitate/public/impressum.html','impressum'],
+];
+for (const [file, title] of legalPages) {
   const html = readFileSync(resolve(root, file), 'utf8');
   test(title + ' page has all three languages and approved contact email', () => {
     assert.match(html, /mailto:contact@intentra\.ch/);
@@ -17,6 +25,19 @@ test('Community points to local privacy and rules pages and contact email', () =
   assert.match(community, /href="\.\/privacy\.html"/);
   assert.match(community, /href="\.\/rules\.html"/);
   assert.match(community, /mailto:contact@intentra\.ch/);
+  assert.match(community, /href="\.\/impressum\.html">Impressum<\/a>/);
+});
+test('operator identity appears only on the three-language Impressum page', () => {
+  assert.equal((impressum.match(/Sorin Băsescu/g) || []).length, 3);
+  for (const [file] of legalPages.filter(([file]) => !file.endsWith('impressum.html'))) {
+    const html = readFileSync(resolve(root, file), 'utf8');
+    assert.doesNotMatch(html, /Sorin\s+(?:Băsescu|Basescu)/i, `${file} must point to Impressum without repeating the operator identity`);
+    assert.match(html, /href="(?:\.\/impressum\.html|\.\.\/comunitate\/impressum\.html)">Impressum<\/a>/, `${file} links to Impressum`);
+  }
+  assert.match(readFileSync(resolve(root, 'sitemap.xml'), 'utf8'), /https:\/\/intentra\.ch\/comunitate\/impressum\.html/);
+  const assembler = readFileSync(resolve(root, 'comunitate/scripts/assemble-site.mjs'), 'utf8');
+  assert.match(assembler, /'privacy\.html', 'rules\.html', 'terms\.html', 'impressum\.html'/);
+  assert.match(assembler, /Operator identity must appear only on Impressum/);
 });
 test('Jobs remains an external-source search category, with internal applications closed', () => {
   const app = readFileSync(resolve(root, 'comunitate/src/main.js'), 'utf8');

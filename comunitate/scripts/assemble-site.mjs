@@ -12,6 +12,7 @@ const repositoryRoot = resolve(communityRoot, '..');
 const outputDir = resolve(repositoryRoot, 'site-release');
 const production = process.argv.includes('--production');
 const mode = production ? 'production' : 'staging';
+const legalDocuments = ['privacy.html', 'rules.html', 'terms.html', 'impressum.html'];
 
 if (production) {
   const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => k.startsWith('VITE_')));
@@ -23,7 +24,7 @@ if (production) {
     throw new Error('Refusing production build without COMMUNITY_RELEASE_APPROVED=yes.');
   }
   // Do not publish a real member-service with placeholder legal terms.
-  for (const document of ['privacy.html', 'rules.html', 'terms.html']) {
+  for (const document of legalDocuments) {
     const legalPath = join(communityRoot, 'public', document);
     let text;
     try { text = await readFile(legalPath, 'utf8'); }
@@ -66,5 +67,39 @@ await cp(dist, join(outputDir, 'comunitate'), { recursive: true });
 
 const staged = await readdir(join(outputDir, 'comunitate'));
 if (!staged.includes('index.html') || !staged.includes('assets')) throw new Error('Community bundle incomplete.');
+for (const document of legalDocuments) {
+  const legalPath = join(outputDir, 'comunitate', document);
+  try {
+    if (!(await stat(legalPath)).isFile()) throw new Error();
+  } catch {
+    throw new Error(`Required public legal page missing from package: comunitate/${document}`);
+  }
+}
+
+const operatorName = /Sorin\s+(?:Băsescu|Basescu)/gi;
+const scanExtensions = /\.(?:html|css|js|mjs|json|xml|txt|svg|webmanifest)$/i;
+async function listFiles(directory) {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const nested = await Promise.all(entries.map(entry => {
+    const path = join(directory, entry.name);
+    return entry.isDirectory() ? listFiles(path) : [path];
+  }));
+  return nested.flat();
+}
+let operatorMentions = 0;
+for (const file of await listFiles(outputDir)) {
+  if (!scanExtensions.test(file)) continue;
+  const text = await readFile(file, 'utf8');
+  const mentions = [...text.matchAll(operatorName)];
+  if (!mentions.length) continue;
+  const relativePath = file.slice(outputDir.length + 1).split('\\').join('/');
+  if (relativePath !== 'comunitate/impressum.html') {
+    throw new Error(`Operator identity must appear only on Impressum; found it in ${relativePath}.`);
+  }
+  operatorMentions += mentions.length;
+}
+if (operatorMentions !== 3) {
+  throw new Error(`Expected the operator identity exactly once in each Impressum language; found ${operatorMentions} occurrence(s).`);
+}
 console.log('INTENTRA site package prepared:', outputDir, 'mode:', mode);
 console.log('No public deployment was performed.');
