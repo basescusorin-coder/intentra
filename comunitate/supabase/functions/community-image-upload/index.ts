@@ -20,13 +20,13 @@ Deno.serve(async (request) => {
     if (typeof postId !== "string" || !/^[0-9a-f-]{36}$/i.test(postId) || fileEntries.length < 1 || fileEntries.length > 3 || fileEntries.some((entry) => !(entry instanceof File))) return json(request, { error: "invalid_upload" }, 400);
     const files = fileEntries as File[];
     if (files.some((entry) => entry.size < 1 || entry.size > MAX_FILE)) return json(request, { error: "file_too_large" }, 413);
-    // A published post is visible to everyone; visibility is not ownership.
-    // Verify the author server-side before any storage operation.
+    // Photo-bearing posts must remain pending until a moderator approves them.
+    // Verify owner and pending status server-side before any storage operation.
     service = serviceClient();
     const { data: post, error: postError } = await service.from("posts")
       .select("author_id,status").eq("id", postId).maybeSingle();
     if (postError || !post || post.author_id !== user.id ||
-        !["pending", "published"].includes(post.status)) {
+        post.status !== "pending") {
       return json(request, { error: "post_not_uploadable" }, 403);
     }
     const { count, error: countError } = await service.from("post_images")

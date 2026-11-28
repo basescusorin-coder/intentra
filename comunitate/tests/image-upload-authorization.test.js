@@ -10,6 +10,8 @@ test("image upload verifies authenticated author before storage", () => {
   const ownerGuard = source.indexOf("post.author_id !== user.id");
   const upload = source.indexOf('.storage.from("community-images").upload(');
   assert.ok(ownerGuard >= 0 && upload > ownerGuard, "ownership check must precede upload");
+  assert.match(source, /post\.status !== "pending"/, "only pending posts may receive photos");
+  assert.doesNotMatch(source, /\["pending",\s*"published"\]\.includes\(post\.status\)/, "published posts are not upload targets");
 });
 
 test("image upload retains size and file-count constraints", () => {

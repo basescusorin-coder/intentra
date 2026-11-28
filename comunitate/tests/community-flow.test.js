@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { canShowAdminCard, createAuthRefreshScheduler, createLatestRequestGate, uniqueRowsById } from '../src/feed-state.js';
-import { createPostPayloadFromForm, formatChfPrice, uploadPhotosIfEnabled } from '../src/post-model.js';
+import { canShowPostImages, createPostPayloadFromForm, formatChfPrice, uploadPhotosIfEnabled } from '../src/post-model.js';
 import { PHOTO_UPLOAD_ENABLED } from '../src/feature-flags.js';
 
 const saleForm = price => ({
@@ -64,6 +64,15 @@ test('photo upload feature flag prevents every upload call while disabled', asyn
   assert.equal(calls, 0);
   assert.equal(await uploadPhotosIfEnabled(true, [], upload), false);
   assert.equal(calls, 0);
+});
+
+test('pending photos are signed only for moderator review, published photos are public', () => {
+  assert.equal(canShowPostImages('pending'), false);
+  assert.equal(canShowPostImages('pending', false), false);
+  assert.equal(canShowPostImages('pending', true), true);
+  assert.equal(canShowPostImages('published'), true);
+  assert.equal(canShowPostImages('removed', true), false);
+  assert.equal(canShowPostImages('rejected', true), false);
 });
 
 test('sale form amounts keep the same payload and displayed CHF value', () => {
