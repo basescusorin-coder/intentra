@@ -28,9 +28,14 @@ if (production) {
     let text;
     try { text = await readFile(legalPath, 'utf8'); }
     catch { throw new Error(`Missing approved public legal document: ${document}`); }
-    if (text.length < 500 || /\[DE COMPLETAT\]|\[TO BE COMPLETED\]|\bDRAFT\b|\bTODO\b/i.test(text)) {
+    if (text.length < 500 || /\[DE COMPLETAT\]|\[TO BE COMPLETED\]|\[NOCH ZU ERGÄNZEN\]|\[12\]|\[90\]|\bDRAFT\b|\bTODO\b/i.test(text)) {
       throw new Error(`Incomplete public legal document: ${document}`);
     }
+  }
+  const impressumPath = join(repositoryRoot, 'impressum', 'index.html');
+  const impressumText = await readFile(impressumPath, 'utf8').catch(() => '');
+  if (!impressumText || ['[DE COMPLETAT]', '[TO BE COMPLETED]', '[NOCH ZU ERGÄNZEN]'].some(term => impressumText.includes(term))) {
+    throw new Error('Incomplete public Impressum.');
   }
 } else if (process.env.VITE_COMMUNITY_MODE === 'production') {
   throw new Error('Refusing staging build with production configuration.');
@@ -50,7 +55,7 @@ for (const entry of rootFiles) {
     await cp(join(repositoryRoot, entry.name), join(outputDir, entry.name));
   }
 }
-for (const directory of ['assets', 'contact', 'joburi']) {
+for (const directory of ['assets', 'contact', 'joburi', 'impressum']) {
   await cp(join(repositoryRoot, directory), join(outputDir, directory), {
     recursive: true,
     filter: source => !source.endsWith('.test.mjs') && !source.endsWith('.md'),

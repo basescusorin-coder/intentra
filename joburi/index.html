@@ -17,7 +17,7 @@ button:focus-visible,a:focus-visible{outline:3px solid orange;outline-offset:3px
 small{color:#b7c9d9}.item h2{font-size:20px;margin:0}.tag{display:inline-block;padding:4px 8px;border-radius:6px;background:#254158;color:#d9f2ff;font-size:12px;margin:8px 6px 8px 0}
 .notice{border-left:4px solid #9ce6ff;padding-left:14px}
 @media(max-width:700px){.filters{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}}
-</style></head>
+footer{max-width:1000px;margin:0 auto;border-top:1px solid #ffffff24;padding:24px 20px 32px;color:#b9cbe0;text-align:center}footer p{margin:0 0 8px}footer nav{line-height:2}footer a{color:inherit}footer small{display:block;margin-top:8px;color:#8396ac}</style></head>
 <body><main class="wrap"><header><strong>INTENTRA <span style="color:#9ce6ff">/ JOBURI</span></strong><a href="../">Înapoi la INTENTRA</a></header>
 <h1>Găsește de lucru în Elveția</h1>
 <p>Pornește de la surse oficiale și portaluri de recrutare. Căutarea de mai jos filtrează <strong>sursele</strong>, nu pretinde că verifică în timp real posturile disponibile.</p>
@@ -56,4 +56,4 @@ article.append(title,tag,desc,link);root.append(article);
 });
 }
 $('go').addEventListener('click',()=>{render();window.open($('direct').href,'_blank','noopener,noreferrer');});$('q').addEventListener('input',render);$('city').addEventListener('input',render);$('canton').addEventListener('change',render);$('sector').addEventListener('change',render);render();
-</script></body></html>
+</script><footer class="site-footer"><p>Platforma comunității din Elveția</p><nav aria-label="INTENTRA"><a href="/#about">Despre INTENTRA</a> · <a href="/contact/">Contact</a> · <a href="/comunitate/terms.html">Termeni și condiții</a> · <a href="/comunitate/privacy.html">Confidențialitate</a> · <a href="/impressum/">Impressum</a></nav><small>© 2026 INTENTRA</small></footer></body></html>

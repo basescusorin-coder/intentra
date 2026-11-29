@@ -1,30 +1,22 @@
 # INTENTRA
 
-Describe what you are looking for and discover relevant search platforms for cars, rentals, hotels, jobs and products.
+INTENTRA helps people in Switzerland find useful search platforms for cars, housing, hotels, jobs, products and insurance, and provides a community space.
 
-**Public address:** https://intentra.ch/
+**Website:** https://intentra.ch/
 
 ## How to use
 
 1. Choose Romanian, German or English.
 2. Describe what you need and select a category, or let INTENTRA detect it.
-3. Review the detected requirements and open a suggested platform.
-4. Copy your request into the platform's search field.
+3. Review the suggested platforms and continue to the original source.
+4. Check the offer and the source's own terms.
 
-INTENTRA currently links to third-party platforms. It does not automatically retrieve listings or verify their availability, prices or compliance with your requirements.
+INTENTRA links to independent platforms. Their listings, availability, prices and terms are managed by those platforms.
 
-## Hosting
+## Contact and legal information
 
-The static site is hosted on free GitHub Pages from the main branch root. The CNAME file declares intentra.ch. Relative asset links support the custom domain.
+Contact: contact@intentra.ch
 
-## Search indexing
-
-- Canonical page: https://intentra.ch/
-- Sitemap: https://intentra.ch/sitemap.xml
-- Robots file: https://intentra.ch/robots.txt
-
-Google Search Console is used to verify ownership and submit the sitemap. Submission does not guarantee indexing or ranking.
-
-## Privacy and source visibility
-
-The public website uses the INTENTRA brand. This repository, its owner profile and its commit history are public and may identify contributors. A custom domain does not make the repository anonymous.
+- Privacy: https://intentra.ch/comunitate/privacy.html
+- Terms: https://intentra.ch/comunitate/terms.html
+- Impressum: https://intentra.ch/impressum/
