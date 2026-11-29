@@ -56,14 +56,16 @@ test('administration card requires a profile and confirmed admin role', () => {
   assert.equal(canShowAdminCard({ user: { id: 'admin' }, profile: { username: 'admin' }, hasAdminRole: true }), true);
 });
 
-test('photo upload feature flag prevents every upload call while disabled', async () => {
-  assert.equal(PHOTO_UPLOAD_ENABLED, false);
+test('photo upload respects enabled and disabled feature states', async () => {
+  assert.equal(PHOTO_UPLOAD_ENABLED, true);
   let calls = 0;
   const upload = async () => { calls++; };
-  assert.equal(await uploadPhotosIfEnabled(PHOTO_UPLOAD_ENABLED, [new Blob(['photo'])], upload), false);
+  assert.equal(await uploadPhotosIfEnabled(false, [new Blob(['photo'])], upload), false);
   assert.equal(calls, 0);
   assert.equal(await uploadPhotosIfEnabled(true, [], upload), false);
   assert.equal(calls, 0);
+  assert.equal(await uploadPhotosIfEnabled(PHOTO_UPLOAD_ENABLED, [new Blob(['photo'])], upload), true);
+  assert.equal(calls, 1);
 });
 
 test('sale form amounts keep the same payload and displayed CHF value', () => {
