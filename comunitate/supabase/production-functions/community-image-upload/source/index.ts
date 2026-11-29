@@ -47,13 +47,13 @@ Deno.serve(async (request) => {
     }
     const rows: { post_id: string; object_path: string; display_order: number }[] = [];
     for (const image of cleanImages) {
-      const objectPath = `${crypto.randomUUID()}.${image.extension}`;
+      const objectPath = `${user.id}/${postId.toLowerCase()}/${crypto.randomUUID()}.${image.extension}`;
       const { error: uploadError } = await service.storage.from("community-images").upload(objectPath, image.bytes, { contentType: image.contentType, cacheControl: "3600", upsert: false });
       if (uploadError) throw new Error("upload_failed");
       uploaded.push(objectPath);
       rows.push({ post_id: postId, object_path: objectPath, display_order: (count || 0) + rows.length });
     }
-    const { error: rowError } = await client.from("post_images").insert(rows);
+    const { error: rowError } = await service.from("post_images").insert(rows);
     if (rowError) throw new Error("image_limit_or_policy");
     uploaded.length = 0;
     return json(request, { ok: true }, 201);
@@ -64,3 +64,4 @@ Deno.serve(async (request) => {
     return json(request, { error: status === 400 ? "request_failed" : message }, status);
   }
 });
+
