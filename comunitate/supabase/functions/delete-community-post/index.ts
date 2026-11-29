@@ -21,7 +21,7 @@ Deno.serve(async (request) => {
       const { error } = await service.storage.from("community-images").remove(paths);
       if (error) return json(request, { error: "delete_failed" }, 500);
     }
-    const { error: deleteError } = await client.from("posts").delete().eq("id", postId);
+    const { error: deleteError } = await service.from("posts").delete().eq("id", postId).eq("author_id", user.id);
     if (deleteError) return json(request, { error: "delete_failed" }, 500);
     return json(request, { ok: true });
   } catch (error) {
