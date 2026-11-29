@@ -10,4 +10,5 @@ BEGIN
  PERFORM public.community_consume_limit('image_create',15,interval '1 day');
  RETURN new;
 END $function$;
+GRANT INSERT ON public.post_images TO authenticated;
 COMMIT;
