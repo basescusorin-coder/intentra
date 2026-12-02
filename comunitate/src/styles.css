@@ -35,3 +35,5 @@ body{background:linear-gradient(180deg,#eef4f9 0,#f7f9fc 390px,#f4f7fa 100%);col
 @media(max-width:520px){
   .sidebar{min-height:680px}
 }
+
+.welcome-cta{display:inline-flex;align-items:center;min-height:42px;margin-top:12px;padding:10px 15px;border-radius:9px;background:#075f91;color:#fff;font-size:13px;font-weight:750;text-decoration:none}.welcome-cta:hover{background:#064d77}.welcome-cta:focus-visible{outline:3px solid #2ba3da;outline-offset:3px}

@@ -38,3 +38,28 @@ test('Terms are linked from public legal and main-site navigation', () => {
   assert.match(contact, /terms\.html/);
   assert.match(home, /\/comunitate\/terms\.html/);
 });
+
+test('community and legal routes are indexable and have self canonicals', () => {
+  const pages = [
+    [community, 'https://intentra.ch/comunitate/'],
+    [readFileSync(resolve(root, 'comunitate/public/privacy.html'), 'utf8'), 'https://intentra.ch/comunitate/privacy.html'],
+    [readFileSync(resolve(root, 'comunitate/public/terms.html'), 'utf8'), 'https://intentra.ch/comunitate/terms.html'],
+    [readFileSync(resolve(root, 'comunitate/public/rules.html'), 'utf8'), 'https://intentra.ch/comunitate/rules.html'],
+  ];
+  for (const [html, canonical] of pages) {
+    assert.match(html, /<meta name="robots" content="index,follow">/);
+    assert.ok(html.includes(`<link rel="canonical" href="${canonical}">`), `missing canonical: ${canonical}`);
+    assert.doesNotMatch(html, /noindex/i);
+  }
+});
+test('Community welcome copy includes a translated sign-in link and the requested safety notice', () => {
+  const app = readFileSync(resolve(root, 'comunitate/src/main.js'), 'utf8');
+  assert.match(community, /id="welcomeSignInLink"[^>]+href="#authDialog"/);
+  assert.match(app, /Bine ai venit în Comunitatea INTENTRA!/);
+  assert.match(app, /Willkommen in der INTENTRA Community!/);
+  assert.match(app, /Welcome to the INTENTRA Community!/);
+  assert.match(app, /Anunțurile sunt supuse filtrelor automate de siguranță\. Conținutul suspect poate rămâne nepublicat\./);
+  assert.match(app, /Inserate unterliegen automatischen Sicherheitsfiltern\. Verdächtige Inhalte können unveröffentlicht bleiben\./);
+  assert.match(app, /Listings are subject to automated safety filters\. Suspicious content may remain unpublished\./);
+  assert.match(app, /welcomeSignInLink.*signInButton/);
+});
