@@ -94,5 +94,5 @@ test("publishes contact and three-language legal routes without personal address
     for (const locale of ["ro", "de", "en"]) assert.match(page, new RegExp('lang="' + locale + '"'));
     assert.doesNotMatch(page, /Lerchenweg|077 998 05 69/);
   }
-  for (const link of ["/contact/", "/comunitate/privacy.html", "/comunitate/rules.html"]) assert.ok(html.includes(link));
+  for (const link of ["/contact/", "/joburi/", "/comunitate/privacy.html", "/comunitate/rules.html"]) assert.ok(html.includes(link));
 });
