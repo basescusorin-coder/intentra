@@ -208,6 +208,18 @@ jobs:
               if(new Set(headings).size!==3) throw Error('Headline not translated across three languages');
               await page.locator('[data-lang="ro"]').click();
               await page.locator('#exploreCards button').filter({hasText:'Asigurări'}).click();
+              await page.evaluate(() => new Promise(resolve => {
+                let previous = window.scrollY;
+                let stableFrames = 0;
+                const waitForScrollToSettle = () => {
+                  const current = window.scrollY;
+                  stableFrames = Math.abs(current - previous) < 1 ? stableFrames + 1 : 0;
+                  previous = current;
+                  if (stableFrames >= 8) return resolve();
+                  requestAnimationFrame(waitForScrollToSettle);
+                };
+                requestAnimationFrame(waitForScrollToSettle);
+              }));
               await page.locator('#search').click();
               const insuranceLinks=await page.locator('#cards a').evaluateAll(links=>links.map(a=>a.href));
               if(insuranceLinks.length!==5||insuranceLinks[0]!=='https://www.priminfo.admin.ch/de/praemien/') throw Error('Public insurance subcategory links failed');
