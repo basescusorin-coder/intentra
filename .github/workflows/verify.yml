@@ -129,8 +129,16 @@ jobs:
                 await page.locator('[data-lang="'+lang+'"]').click();
                 if(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1)){console.log(await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.right>innerWidth+1}).map(e=>({tag:e.tagName,class:e.className,right:e.getBoundingClientRect().right,text:e.textContent.slice(0,60)}))));await page.screenshot({path:'intentra-overflow.png',fullPage:true});throw Error('Horizontal overflow at '+width+' '+lang)}
                 if(!await page.locator('#search').isVisible()) throw Error('Search hidden at '+width);
-                await page.locator('#examples button').first().click();
-                if(await page.locator('#cards a').count()!==3) throw Error('Example search failed at '+width+' '+lang);
+                const expectedExampleResults=[3,3,3,3,3,5];
+                for(let categoryIndex=0;categoryIndex<expectedExampleResults.length;categoryIndex++){
+                  await page.locator('#exploreCards button').nth(categoryIndex).click();
+                  if(await page.locator('#examples button').count()!==3) throw Error('Expected three examples for category '+categoryIndex+' at '+width+' '+lang);
+                  if(!(await page.locator('#query').getAttribute('placeholder'))?.trim()) throw Error('Category placeholder missing at '+width+' '+lang+' category '+categoryIndex);
+                  await page.locator('#examples button').first().click();
+                  await page.locator('#results').waitFor({state:'visible'});
+                  const resultCount=await page.locator('#cards a').count();
+                  if(resultCount!==expectedExampleResults[categoryIndex]) throw Error('Example search returned '+resultCount+' links at '+width+' '+lang+' category '+categoryIndex+'; expected '+expectedExampleResults[categoryIndex]);
+                }
               }
             }
             await page.setViewportSize({width:390,height:844});
