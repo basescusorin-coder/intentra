@@ -50,7 +50,7 @@ for (const entry of rootFiles) {
     await cp(join(repositoryRoot, entry.name), join(outputDir, entry.name));
   }
 }
-for (const directory of ['assets', 'contact', 'joburi']) {
+for (const directory of ['assets', 'contact', 'joburi', 'de', 'en', 'ghiduri']) {
   await cp(join(repositoryRoot, directory), join(outputDir, directory), {
     recursive: true,
     filter: source => !source.endsWith('.test.mjs') && !source.endsWith('.md'),

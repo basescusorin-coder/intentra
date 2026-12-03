@@ -30,6 +30,6 @@ După stabilirea adresei, verifică serviciile locale care depind de comună: co
 
 ## Închide fiecare pas cu o confirmare
 
-După ce depui un formular, salvează confirmarea și verifică dacă mai trebuie trimise documente. Dacă instrucțiunile se contrazic, cere clarificare autorității competente și notează răspunsul. Înainte de publicarea acestui ghid trebuie reverificate termenele, cerințele pentru permise și obligațiile de asigurare. Acest text este o listă de orientare, nu consultanță juridică sau administrativă individuală.
+După ce depui un formular, salvează confirmarea și verifică dacă mai trebuie trimise documente. Dacă instrucțiunile se contrazic, cere clarificare autorității competente și notează răspunsul. Cerințele de înregistrare, permis și asigurare depind de situația ta; verifică-le direct la autoritatea competentă. Acest text este o listă de orientare, nu consultanță juridică sau administrativă individuală.
 
 **Surse oficiale:** [Munca în Elveția ca cetățean străin, ch.ch](https://www.ch.ch/en/work/working-in-switzerland-as-a-foreign-national/) · [Permisele de ședere, ch.ch](https://www.ch.ch/en/foreign-nationals-in-switzerland/entry-and-stay-in-switzerland/permits-for-living-in-switzerland/) · [Ghid pentru nou-veniți, Cantonul Zürich](https://www.zh.ch/de/migration-integration/willkommen/deutsch/wohnen.html)

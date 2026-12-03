@@ -33,7 +33,15 @@ const server = createServer(async (req, res) => {
 
 const routes = ['/', '/comunitate/', '/comunitate/privacy.html',
   '/comunitate/rules.html', '/comunitate/terms.html',
-  '/comunitate/joburi/', '/contact/', '/joburi/'];
+  '/comunitate/joburi/', '/contact/', '/joburi/',
+  '/de/', '/de/community/', '/de/jobs/', '/de/ratgeber/',
+  '/de/ratgeber/wohnung-zuerich/', '/de/ratgeber/krankenversicherung-lamal/',
+  '/de/ratgeber/jobsuche-aargau/', '/de/ratgeber/arbeitsvertrag/', '/de/ratgeber/erste-schritte/',
+  '/en/', '/en/community/', '/en/jobs/', '/en/guides/',
+  '/en/guides/apartment-zurich/', '/en/guides/health-insurance-lamal/',
+  '/en/guides/job-search-aargau/', '/en/guides/employment-contract/', '/en/guides/first-steps/',
+  '/ghiduri/', '/ghiduri/apartament-zurich/', '/ghiduri/asigurare-lamal/',
+  '/ghiduri/job-aargau/', '/ghiduri/contract-munca/', '/ghiduri/primii-pasi/'];
 const widths = [320, 390, 768, 1440];
 const failures = [];
 
