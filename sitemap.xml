@@ -1,10 +1,173 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://intentra.ch/</loc></url>
-  <url><loc>https://intentra.ch/comunitate/</loc></url>
-  <url><loc>https://intentra.ch/contact/</loc></url>
-  <url><loc>https://intentra.ch/joburi/</loc></url>
-  <url><loc>https://intentra.ch/comunitate/privacy.html</loc></url>
-  <url><loc>https://intentra.ch/comunitate/terms.html</loc></url>
-  <url><loc>https://intentra.ch/comunitate/rules.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://intentra.ch/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-CH" href="https://intentra.ch/" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://intentra.ch/de/" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://intentra.ch/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intentra.ch/" />
+  </url>
+  <url><loc>https://intentra.ch/de/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-CH" href="https://intentra.ch/" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://intentra.ch/de/" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://intentra.ch/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intentra.ch/" />
+  </url>
+  <url><loc>https://intentra.ch/de/community/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-CH" href="https://intentra.ch/comunitate/" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://intentra.ch/de/community/" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://intentra.ch/en/community/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intentra.ch/comunitate/" />
+  </url>
+  <url><loc>https://intentra.ch/de/jobs/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-CH" href="https://intentra.ch/joburi/" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://intentra.ch/de/jobs/" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://intentra.ch/en/jobs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intentra.ch/joburi/" />
+  </url>
+  <url><loc>https://intentra.ch/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-CH" href="https://intentra.ch/" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://intentra.ch/de/" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://intentra.ch/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intentra.ch/" />
+  </url>
+  <url><loc>https://intentra.ch/en/community/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-CH" href="https://intentra.ch/comunitate/" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://intentra.ch/de/community/" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://intentra.ch/en/community/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intentra.ch/comunitate/" />
+  </url>
+  <url><loc>https://intentra.ch/en/jobs/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-CH" href="https://intentra.ch/joburi/" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://intentra.ch/de/jobs/" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://intentra.ch/en/jobs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intentra.ch/joburi/" />
+  </url>
+  <url><loc>https://intentra.ch/ghiduri/apartament-zurich/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-CH" href="https://intentra.ch/ghiduri/apartament-zurich/" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://intentra.ch/de/ratgeber/wohnung-zuerich/" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://intentra.ch/en/guides/apartment-zurich/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intentra.ch/ghiduri/apartament-zurich/" />
+  </url>
+  <url><loc>https://intentra.ch/de/ratgeber/wohnung-zuerich/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-CH" href="https://intentra.ch/ghiduri/apartament-zurich/" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://intentra.ch/de/ratgeber/wohnung-zuerich/" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://intentra.ch/en/guides/apartment-zurich/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intentra.ch/ghiduri/apartament-zurich/" />
+  </url>
+  <url><loc>https://intentra.ch/en/guides/apartment-zurich/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-CH" href="https://intentra.ch/ghiduri/apartament-zurich/" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://intentra.ch/de/ratgeber/wohnung-zuerich/" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://intentra.ch/en/guides/apartment-zurich/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intentra.ch/ghiduri/apartament-zurich/" />
+  </url>
+  <url><loc>https://intentra.ch/ghiduri/asigurare-lamal/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-CH" href="https://intentra.ch/ghiduri/asigurare-lamal/" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://intentra.ch/de/ratgeber/krankenversicherung-lamal/" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://intentra.ch/en/guides/health-insurance-lamal/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intentra.ch/ghiduri/asigurare-lamal/" />
+  </url>
+  <url><loc>https://intentra.ch/de/ratgeber/krankenversicherung-lamal/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-CH" href="https://intentra.ch/ghiduri/asigurare-lamal/" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://intentra.ch/de/ratgeber/krankenversicherung-lamal/" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://intentra.ch/en/guides/health-insurance-lamal/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intentra.ch/ghiduri/asigurare-lamal/" />
+  </url>
+  <url><loc>https://intentra.ch/en/guides/health-insurance-lamal/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-CH" href="https://intentra.ch/ghiduri/asigurare-lamal/" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://intentra.ch/de/ratgeber/krankenversicherung-lamal/" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://intentra.ch/en/guides/health-insurance-lamal/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intentra.ch/ghiduri/asigurare-lamal/" />
+  </url>
+  <url><loc>https://intentra.ch/ghiduri/job-aargau/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-CH" href="https://intentra.ch/ghiduri/job-aargau/" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://intentra.ch/de/ratgeber/jobsuche-aargau/" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://intentra.ch/en/guides/job-search-aargau/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intentra.ch/ghiduri/job-aargau/" />
+  </url>
+  <url><loc>https://intentra.ch/de/ratgeber/jobsuche-aargau/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-CH" href="https://intentra.ch/ghiduri/job-aargau/" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://intentra.ch/de/ratgeber/jobsuche-aargau/" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://intentra.ch/en/guides/job-search-aargau/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intentra.ch/ghiduri/job-aargau/" />
+  </url>
+  <url><loc>https://intentra.ch/en/guides/job-search-aargau/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-CH" href="https://intentra.ch/ghiduri/job-aargau/" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://intentra.ch/de/ratgeber/jobsuche-aargau/" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://intentra.ch/en/guides/job-search-aargau/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intentra.ch/ghiduri/job-aargau/" />
+  </url>
+  <url><loc>https://intentra.ch/ghiduri/contract-munca/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-CH" href="https://intentra.ch/ghiduri/contract-munca/" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://intentra.ch/de/ratgeber/arbeitsvertrag/" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://intentra.ch/en/guides/employment-contract/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intentra.ch/ghiduri/contract-munca/" />
+  </url>
+  <url><loc>https://intentra.ch/de/ratgeber/arbeitsvertrag/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-CH" href="https://intentra.ch/ghiduri/contract-munca/" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://intentra.ch/de/ratgeber/arbeitsvertrag/" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://intentra.ch/en/guides/employment-contract/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intentra.ch/ghiduri/contract-munca/" />
+  </url>
+  <url><loc>https://intentra.ch/en/guides/employment-contract/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-CH" href="https://intentra.ch/ghiduri/contract-munca/" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://intentra.ch/de/ratgeber/arbeitsvertrag/" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://intentra.ch/en/guides/employment-contract/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intentra.ch/ghiduri/contract-munca/" />
+  </url>
+  <url><loc>https://intentra.ch/ghiduri/primii-pasi/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-CH" href="https://intentra.ch/ghiduri/primii-pasi/" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://intentra.ch/de/ratgeber/erste-schritte/" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://intentra.ch/en/guides/first-steps/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intentra.ch/ghiduri/primii-pasi/" />
+  </url>
+  <url><loc>https://intentra.ch/de/ratgeber/erste-schritte/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-CH" href="https://intentra.ch/ghiduri/primii-pasi/" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://intentra.ch/de/ratgeber/erste-schritte/" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://intentra.ch/en/guides/first-steps/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intentra.ch/ghiduri/primii-pasi/" />
+  </url>
+  <url><loc>https://intentra.ch/en/guides/first-steps/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-CH" href="https://intentra.ch/ghiduri/primii-pasi/" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://intentra.ch/de/ratgeber/erste-schritte/" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://intentra.ch/en/guides/first-steps/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intentra.ch/ghiduri/primii-pasi/" />
+  </url>
+  <url><loc>https://intentra.ch/ghiduri/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-CH" href="https://intentra.ch/ghiduri/" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://intentra.ch/de/ratgeber/" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://intentra.ch/en/guides/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intentra.ch/ghiduri/" />
+  </url>
+  <url><loc>https://intentra.ch/de/ratgeber/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-CH" href="https://intentra.ch/ghiduri/" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://intentra.ch/de/ratgeber/" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://intentra.ch/en/guides/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intentra.ch/ghiduri/" />
+  </url>
+  <url><loc>https://intentra.ch/en/guides/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-CH" href="https://intentra.ch/ghiduri/" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://intentra.ch/de/ratgeber/" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://intentra.ch/en/guides/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intentra.ch/ghiduri/" />
+  </url>
+  <url><loc>https://intentra.ch/comunitate/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-CH" href="https://intentra.ch/comunitate/" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://intentra.ch/de/community/" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://intentra.ch/en/community/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intentra.ch/comunitate/" />
+  </url>
+  <url><loc>https://intentra.ch/joburi/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-CH" href="https://intentra.ch/joburi/" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://intentra.ch/de/jobs/" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://intentra.ch/en/jobs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intentra.ch/joburi/" />
+  </url>
+  <url><loc>https://intentra.ch/contact/</loc>
+  </url>
+  <url><loc>https://intentra.ch/comunitate/privacy.html</loc>
+  </url>
+  <url><loc>https://intentra.ch/comunitate/terms.html</loc>
+  </url>
+  <url><loc>https://intentra.ch/comunitate/rules.html</loc>
+  </url>
 </urlset>
